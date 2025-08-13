@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>تامر جابر للأقمشة</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+  <style>
+    body { font-family: 'Roboto', sans-serif; background-color: #000000; }
+    .hidden { display: none; }
+    .fabric-card img { max-width: 250px; max-height: 250px; object-fit: cover; border-radius: 8px; border: 2px solid #d4af37; }
+    .fabric-card { transition: transform 0.3s ease, box-shadow 0.3s ease; background-color: #1a1a1a; }
+    .fabric-card:hover { transform: translateY(-5px); box-shadow: 0 12px 24px rgba(0, 0, 0, 0.5); }
+    .btn { transition: background-color 0.3s ease, transform 0.2s ease; }
+    .btn:hover { transform: scale(1.05); }
+    .input-field { background-color: #2d2d2d; border: 1px solid #d4af37; }
+    nav a.active { color: #d4af37; }
+    .modal { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0, 0, 0, 0.8); display: flex; justify-content: center; align-items: center; z-index: 1000; }
+    .modal-content { background: #2d2d2d; padding: 20px; border-radius: 8px; border: 2px solid #d4af37; max-width: 500px; width: 90%; }
+  </style>
+</head>
+<body class="text-white min-h-screen">
+  <!-- Header -->
+  <header class="bg-blue-900 p-6 shadow-lg">
+    <div class="container mx-auto flex justify-between items-center">
+      <h1 class="text-3xl font-bold">تامر جابر للأقمشة</h1>
+      <nav>
+        <ul class="flex space-x-6 space-x-reverse">
+          <li><a href="#" id="homeLink" class="hover:text-yellow-400 transition active">الرئيسية</a></li>
+          <li><a href="#" id="aboutLink" class="hover:text-yellow-400 transition">من نحن</a></li>
+          <li><a href="#" id="contactLink" class="hover:text-yellow-400 transition">اتصل بنا</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Welcome Section -->
+  <section id="welcome" class="container mx-auto my-12 p-6 text-center">
+    <h2 class="text-4xl font-bold mb-6"><i class="fa-solid fa-store mr-2"></i> مرحبًا بكم في تامر جابر للأقمشة</h2>
+    <p class="text-lg text-gray-300 mb-8">اختر دورك لتجربة فاخرة:</p>
+    <button id="traderBtn" class="bg-blue-600 text-white px-8 py-3 rounded-lg hover:bg-blue-700 btn mx-2"><i class="fa-solid fa-user-tie mr-2"></i>تاجر</button>
+    <button id="viewerBtn" class="bg-yellow-600 text-white px-8 py-3 rounded-lg hover:bg-yellow-700 btn mx-2"><i class="fa-solid fa-eye mr-2"></i>مشاهد</button>
+  </section>
+
+  <!-- About Section -->
+  <section id="aboutSection" class="container mx-auto my-12 p-6 bg-gray-800 rounded-lg shadow-lg hidden">
+    <h2 class="text-3xl font-bold mb-6"><i class="fa-solid fa-info-circle mr-2"></i>من نحن</h2>
+    <p class="text-lg text-gray-300">تامر جابر للأقمشة هو وجهتكم المثالية لاستكشاف وتسويق الأقمشة بجودة عالية. نقدم منصة متطورة للتجار والمشاهدين لعرض واستعراض تشكيلة واسعة من الأقمشة الفاخرة.</p>
+  </section>
+
+  <!-- Contact Section -->
+  <section id="contactSection" class="container mx-auto my-12 p-6 bg-gray-800 rounded-lg shadow-lg hidden">
+    <h2 class="text-3xl font-bold mb-6"><i class="fa-solid fa-phone mr-2"></i>اتصل بنا</h2>
+    <p class="text-lg text-gray-300">للتواصل معنا، يرجى الاتصال على:</p>
+    <p class="text-2xl font-semibold text-yellow-400 my-4">01016977491</p>
+    <p class="text-lg text-gray-300">نحن هنا لدعمكم في أي وقت!</p>
+  </section>
+
+  <!-- Trader Section -->
+  <section id="traderSection" class="container mx-auto my-12 p-6 bg-gray-800 rounded-lg shadow-lg hidden">
+    <h2 class="text-3xl font-bold mb-6"><i class="fa-solid fa-box mr-2"></i>إدارة الأقمشة</h2>
+    <div class="mb-8">
+      <h3 class="text-2xl mb-4">إضافة قماش جديد</h3>
+      <div class="flex flex-col space-y-4 max-w-md mx-auto">
+        <input id="traderName" type="text" placeholder="اسم التاجر" class="input-field p-3 rounded-lg text-white">
+        <input id="fabricName" type="text" placeholder="اسم القماش" class="input-field p-3 rounded-lg text-white">
+        <input id="fabricQuantity" type="number" placeholder="عدد القماش" class="input-field p-3 rounded-lg text-white">
+        <input id="fabricColors" type="text" placeholder="الألوان (مثل: أحمر، أزرق)" class="input-field p-3 rounded-lg text-white">
+        <input id="fabricImage" type="file" accept="image/*" class="input-field p-3 rounded-lg text-white">
+        <button id="addFabricBtn" class="bg-blue-600 text-white px-6 py-3 rounded-lg hover:bg-blue-700 btn"><i class="fa-solid fa-plus mr-2"></i>إضافة القماش</button>
+      </div>
+    </div>
+    <h3 class="text-2xl mb-4">الأقمشة المضافة</h3>
+    <div id="fabricList" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6"></div>
+  </section>
+
+  <!-- Viewer Section -->
+  <section id="viewerSection" class="container mx-auto my-12 p-6 bg-gray-800 rounded-lg shadow-lg hidden">
+    <h2 class="text-3xl font-bold mb-6"><i class="fa-solid fa-eye mr-2"></i>أعمال التجار</h2>
+    <div id="viewerFabricList" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6"></div>
+  </section>
+
+  <!-- Edit Modal -->
+  <div id="editModal" class="modal hidden">
+    <div class="modal-content">
+      <h3 class="text-2xl font-bold mb-4">تعديل القماش</h3>
+      <div class="flex flex-col space-y-4">
+        <input id="editFabricName" type="text" placeholder="اسم القماش" class="input-field p-3 rounded-lg text-white">
+        <input id="editFabricQuantity" type="number" placeholder="عدد القماش" class="input-field p-3 rounded-lg text-white">
+        <input id="editFabricColors" type="text" placeholder="الألوان (مثل: أحمر، أزرق)" class="input-field p-3 rounded-lg text-white">
+        <input id="editFabricImage" type="file" accept="image/*" class="input-field p-3 rounded-lg text-white">
+        <div class="flex space-x-4 space-x-reverse">
+          <button id="saveEditBtn" class="bg-blue-600 text-white px-6 py-3 rounded-lg hover:bg-blue-700 btn"><i class="fa-solid fa-save mr-2"></i>حفظ التعديلات</button>
+          <button id="cancelEditBtn" class="bg-gray-600 text-white px-6 py-3 rounded-lg hover:bg-gray-700 btn"><i class="fa-solid fa-times mr-2"></i>إلغاء</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Initialize localStorage for fabrics if not exists
+    if (!localStorage.getItem('fabrics')) {
+      localStorage.setItem('fabrics', JSON.stringify([]));
+    }
+
+    // DOM Elements
+    const sections = {
+      welcome: document.getElementById('welcome'),
+      about: document.getElementById('aboutSection'),
+      contact: document.getElementById('contactSection'),
+      trader: document.getElementById('traderSection'),
+      viewer: document.getElementById('viewerSection')
+    };
+    const navLinks = {
+      home: document.getElementById('homeLink'),
+      about: document.getElementById('aboutLink'),
+      contact: document.getElementById('contactLink')
+    };
+    const traderBtn = document.getElementById('traderBtn');
+    const viewerBtn = document.getElementById('viewerBtn');
+    const addFabricBtn = document.getElementById('addFabricBtn');
+    const fabricList = document.getElementById('fabricList');
+    const viewerFabricList = document.getElementById('viewerFabricList');
+    const editModal = document.getElementById('editModal');
+    const saveEditBtn = document.getElementById('saveEditBtn');
+    const cancelEditBtn = document.getElementById('cancelEditBtn');
+    let currentEditId = null;
+
+    // Function to show a specific section
+    function showSection(sectionKey) {
+      Object.values(sections).forEach(section => section.classList.add('hidden'));
+      sections[sectionKey].classList.remove('hidden');
+      Object.values(navLinks).forEach(link => link.classList.remove('active'));
+      if (navLinks[sectionKey]) navLinks[sectionKey].classList.add('active');
+      if (sectionKey === 'trader') displayFabrics();
+      if (sectionKey === 'viewer') displayViewerFabrics();
+    }
+
+    // Navigation Links
+    navLinks.home.addEventListener('click', (e) => { e.preventDefault(); showSection('welcome'); });
+    navLinks.about.addEventListener('click', (e) => { e.preventDefault(); showSection('about'); });
+    navLinks.contact.addEventListener('click', (e) => { e.preventDefault(); showSection('contact'); });
+
+    // Show Trader Section
+    traderBtn.addEventListener('click', () => showSection('trader'));
+
+    // Show Viewer Section
+    viewerBtn.addEventListener('click', () => showSection('viewer'));
+
+    // Add Fabric
+    addFabricBtn.addEventListener('click', () => {
+      const traderName = document.getElementById('traderName').value;
+      const fabricName = document.getElementById('fabricName').value;
+      const quantity = document.getElementById('fabricQuantity').value;
+      const colors = document.getElementById('fabricColors').value;
+      const imageInput = document.getElementById('fabricImage');
+      const file = imageInput.files[0];
+
+      if (traderName && fabricName && quantity && file) {
+        const reader = new FileReader();
+        reader.onload = () => {
+          const fabrics = JSON.parse(localStorage.getItem('fabrics'));
+          fabrics.push({ id: Date.now(), traderName, fabricName, quantity, colors: colors || 'غير محدد', image: reader.result });
+          localStorage.setItem('fabrics', JSON.stringify(fabrics));
+          if (!sections.trader.classList.contains('hidden')) displayFabrics();
+          // Reset inputs
+          document.getElementById('traderName').value = '';
+          document.getElementById('fabricName').value = '';
+          document.getElementById('fabricQuantity').value = '';
+          document.getElementById('fabricColors').value = '';
+          imageInput.value = '';
+          alert('تم إضافة القماش بنجاح!');
+        };
+        reader.readAsDataURL(file);
+      } else {
+        alert('يرجى ملء الحقول الأساسية (اسم التاجر، اسم القماش، العدد، الصورة)!');
+      }
+    });
+
+    // Display Fabrics for Trader
+    function displayFabrics() {
+      const fabrics = JSON.parse(localStorage.getItem('fabrics'));
+      fabricList.innerHTML = '';
+      fabrics.forEach(fabric => {
+        const card = document.createElement('div');
+        card.className = 'fabric-card p-6 rounded-lg shadow-lg';
+        card.innerHTML = `
+          <img src="${fabric.image}" alt="${fabric.fabricName}">
+          <h4 class="text-xl font-semibold">${fabric.fabricName}</h4>
+          <p class="text-gray-300">التاجر: ${fabric.traderName}</p>
+          <p class="text-gray-300">العدد: ${fabric.quantity}</p>
+          <p class="text-gray-300">الألوان: ${fabric.colors}</p>
+          <button class="bg-yellow-600 text-white px-4 py-2 rounded-lg hover:bg-yellow-700 btn mt-2" onclick="openEditModal(${fabric.id})"><i class="fa-solid fa-edit mr-2"></i>تعديل</button>
+          <button class="bg-red-600 text-white px-4 py-2 rounded-lg hover:bg-red-700 btn mt-2" onclick="deleteFabric(${fabric.id})"><i class="fa-solid fa-trash mr-2"></i>حذف</button>
+        `;
+        fabricList.appendChild(card);
+      });
+    }
+
+    // Display Fabrics for Viewer
+    function displayViewerFabrics() {
+      const fabrics = JSON.parse(localStorage.getItem('fabrics'));
+      viewerFabricList.innerHTML = '';
+      fabrics.forEach(fabric => {
+        const card = document.createElement('div');
+        card.className = 'fabric-card p-6 rounded-lg shadow-lg';
+        card.innerHTML = `
+          <img src="${fabric.image}" alt="${fabric.fabricName}">
+          <h4 class="text-xl font-semibold">${fabric.fabricName}</h4>
+          <p class="text-gray-300">التاجر: ${fabric.traderName}</p>
+          <p class="text-gray-300">العدد: ${fabric.quantity} أتواب</p>
+          <p class="text-gray-300">الألوان: ${fabric.colors}</p>
+        `;
+        viewerFabricList.appendChild(card);
+      });
+    }
+
+    // Open Edit Modal
+    function openEditModal(id) {
+      const fabrics = JSON.parse(localStorage.getItem('fabrics'));
+      const fabric = fabrics.find(f => f.id === id);
+      if (fabric) {
+        currentEditId = id;
+        document.getElementById('editFabricName').value = fabric.fabricName;
+        document.getElementById('editFabricQuantity').value = fabric.quantity;
+        document.getElementById('editFabricColors').value = fabric.colors === 'غير محدد' ? '' : fabric.colors;
+        document.getElementById('editFabricImage').value = '';
+        editModal.classList.remove('hidden');
+      }
+    }
+
+    // Save Edit
+    saveEditBtn.addEventListener('click', () => {
+      const fabricName = document.getElementById('editFabricName').value;
+      const quantity = document.getElementById('editFabricQuantity').value;
+      const colors = document.getElementById('editFabricColors').value;
+      const imageInput = document.getElementById('editFabricImage');
+      const file = imageInput.files[0];
+
+      if (fabricName && quantity) {
+        const fabrics = JSON.parse(localStorage.getItem('fabrics'));
+        const fabric = fabrics.find(f => f.id === currentEditId);
+        if (fabric) {
+          fabric.fabricName = fabricName;
+          fabric.quantity = quantity;
+          fabric.colors = colors || 'غير محدد';
+          if (file) {
+            const reader = new FileReader();
+            reader.onload = () => {
+              fabric.image = reader.result;
+              localStorage.setItem('fabrics', JSON.stringify(fabrics));
+              if (!sections.trader.classList.contains('hidden')) displayFabrics();
+              editModal.classList.add('hidden');
+              alert('تم تعديل القماش بنجاح!');
+            };
+            reader.readAsDataURL(file);
+          } else {
+            localStorage.setItem('fabrics', JSON.stringify(fabrics));
+            if (!sections.trader.classList.contains('hidden')) displayFabrics();
+            editModal.classList.add('hidden');
+            alert('تم تعديل القماش بنجاح!');
+          }
+        }
+      } else {
+        alert('يرجى ملء الحقول الأساسية (اسم القماش، العدد)!');
+      }
+    });
+
+    // Cancel Edit
+    cancelEditBtn.addEventListener('click', () => {
+      editModal.classList.add('hidden');
+      document.getElementById('editFabricName').value = '';
+      document.getElementById('editFabricQuantity').value = '';
+      document.getElementById('editFabricColors').value = '';
+      document.getElementById('editFabricImage').value = '';
+      currentEditId = null;
+    });
+
+    // Delete Fabric
+    function deleteFabric(id) {
+      let fabrics = JSON.parse(localStorage.getItem('fabrics'));
+      fabrics = fabrics.filter(fabric => fabric.id !== id);
+      localStorage.setItem('fabrics', JSON.stringify(fabrics));
+      displayFabrics();
+      alert('تم حذف القماش بنجاح!');
+    }
+  </script>
+</body>
+</html>
